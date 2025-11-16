@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: postgres
+    hostname: postgres
+    volumes:
+      # - ./pgdata:/var/lib/postgresql/data # - локально базу данных хранить
+      - ./init:/docker-entrypoint-initdb.d
+    environment:
+      POSTGRES_USER: star_user
+      POSTGRES_PASSWORD: star_password
+      POSTGRES_DB: star_db
+    ports:
+      - "127.0.0.1:11000:5432"
+    healthcheck:
+      test: [ "CMD", "pg_isready", "-U", "postgres" ]
+      interval: 5s
+      timeout: 3s
+      retries: 5
