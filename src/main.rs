@@ -1,7 +1,21 @@
 mod config;
+mod starfrontier;
 
-async fn serve(_config: config::Config) -> Result<(), Box<dyn std::error::Error>> {
-    println!("Service started!");
+use std::net::SocketAddr;
+
+use starfrontier::{StarFrontierServer, StarFrontierService};
+use tonic::transport::Server;
+
+async fn serve(config: config::Config) -> Result<(), Box<dyn std::error::Error>> {
+    let addr: SocketAddr = format!("{}:{}", config.host, config.port).parse()?;
+    println!("Service started on {addr}");
+
+    let service = StarFrontierService::default();
+
+    Server::builder()
+        .add_service(StarFrontierServer::new(service))
+        .serve(addr)
+        .await?;
 
     Ok(())
 }
