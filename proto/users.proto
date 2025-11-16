@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package users;
+
+// Информация о пользователе
+message User {
+  uint64 id = 1;
+  string name = 2;
+}
+
+// Координаты X/Y
+message Coordinates {
+  float x = 1;
+  float y = 2;
+}
+
+// Расположение пользователя в мире
+message WorldPosition {
+  string world_id = 1;
+  Coordinates coords = 2;
+}

@@ -1,0 +1,40 @@
+syntax = "proto3";
+
+package spacecraft;
+
+import "users.proto";
+
+// Запросы
+message GetTestUserRequest {}
+
+message GetUserPositionRequest { uint64 user_id = 1; }
+
+message SetUserPositionRequest {
+  uint64 user_id = 1;
+  users.WorldPosition new_pos = 2;
+}
+
+// Ответы
+message GetTestUserResponse { users.User user = 1; }
+
+message GetUserPositionResponse { users.WorldPosition position = 1; }
+
+message SetUserPositionResponse { bool success = 1; }
+
+// gRPC-сервис StarFrontier
+service StarFrontier {
+  // 1. Unary → Unary  (оставляем как есть)
+  rpc GetTestUser(GetTestUserRequest) returns (GetTestUserResponse);
+
+  // 2. Unary → Streaming (серверный стриминг)
+  rpc GetUserPosition(GetUserPositionRequest)
+      returns (stream GetUserPositionResponse);
+
+  // 3. Streaming → Unary (клиентский стриминг)
+  rpc SetUserPosition(stream SetUserPositionRequest)
+      returns (SetUserPositionResponse);
+
+  // 4. Bidirectional streaming (двунаправленный стриминг)
+  rpc StreamUserPosition(stream SetUserPositionRequest)
+      returns (stream GetUserPositionResponse);
+}
